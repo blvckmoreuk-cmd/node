@@ -6,14 +6,6 @@ import PageHero from '../components/PageHero.astro';
 import ReviewsCarousel from '../components/ReviewsCarousel.astro';
 import { trusted, allClients } from '../data/clients';
 
-const works = [
-  { title: 'Wanna Feel', artist: 'Node', credit: 'Mix / Master', ch: 'var(--color-ch-mastering)' },
-  { title: 'BE OK', artist: 'Node', credit: 'Full Production', ch: 'var(--color-ch-mixing)' },
-  { title: 'Sure Thing', artist: 'Node', credit: 'Master', ch: 'var(--color-ch-production)' },
-  { title: '2HOT', artist: 'Node', credit: 'Master', ch: 'var(--color-ch-education)' },
-  { title: 'Wet', artist: 'Morry', credit: 'Master', ch: 'var(--color-ch-tools)' },
-  { title: 'Tell Me How To Rave', artist: 'Casmalia', credit: 'Mix / Master', ch: 'var(--color-ch-analysis)' },
-];
 ---
 
 <Layout
@@ -46,26 +38,6 @@ const works = [
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
             loading="lazy"
           ></iframe>
-        </div>
-      </section>
-
-      <!-- Works grid -->
-      <section class="border-b border-line-strong">
-        <SectionHeader label="Recent releases" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line-strong">
-          {works.map((work) => (
-            <div class="group bg-ground hover:bg-panel p-6 flex flex-col justify-between gap-8 min-h-44 relative" style={`--ch:${work.ch}`}>
-              <div class="flex items-center justify-between">
-                <span class="font-body text-sm text-fg-dim">{work.credit}</span>
-                <span class="block w-3 h-3 border group-hover:bg-(--ch)" style="border-color: var(--ch)" aria-hidden="true"></span>
-              </div>
-              <div>
-                <h2 class="t-h3">{work.title}</h2>
-                <p class="mt-2 font-body text-sm text-fg-dim">{work.artist}</p>
-              </div>
-              <span class="absolute left-0 right-0 bottom-0 h-0.5 scale-x-0 group-hover:scale-x-100 origin-left" style="background: var(--ch)" aria-hidden="true"></span>
-            </div>
-          ))}
         </div>
       </section>
 
