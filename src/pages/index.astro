@@ -10,6 +10,7 @@ import PriceReadout from '../components/PriceReadout.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import StepGrid from '../components/StepGrid.astro';
 import { services } from '../data/services';
+import { names, trusted } from '../data/clients';
 
 // Hero price line: four cells, prices match services.ts and the Prices page.
 const heroServices = [
@@ -19,24 +20,6 @@ const heroServices = [
   { name: 'Mastering', price: '£30 (48h)' },
 ];
 
-// Artist / label names carousel (fixed order, duplicated for the loop).
-const names = [
-  'Casmalia', 'Solara', 'Morry', 'Akonite', 'Covert', 'HiFeelings', 'Dankstreet', 'Denno', 'Slinki', 'UKF',
-  'Unique Vibes', 'Motive', 'Teks LV', 'Joe Allen', 'TerryBoy', 'Sohl', 'ElTacoFiesta', 'Gold Digger',
-  '3000 Bass', 'DMC', 'Mwangi', 'Karellos', 'Wilmore',
-  'JayC', 'Evan Plunkett', 'Doozy', 'Dan Toher', 'DJ Bal-T', 'A-Niche', 'Act On', 'Will Paine', 'Noel Da Costa', 'Blvckmore',
-];
-
-const trusted = [
-  { src: '/logos/3000.jpg', alt: '3000', width: 272, height: 281 },
-  { src: '/logos/awd.jpg', alt: 'AWD', width: 348, height: 189 },
-  { src: '/logos/ukf.jpg', alt: 'UKF', width: 272, height: 281 },
-  { src: '/logos/gs.jpg', alt: 'GS', width: 269, height: 229 },
-  { src: '/logos/gd.jpg', alt: 'GD', width: 328, height: 240 },
-  { src: '/logos/uv.jpg', alt: 'UV', width: 181, height: 243 },
-  { src: '/logos/motive.jpg', alt: 'Motive', width: 423, height: 130 },
-  { src: '/logos/so-skint.png', alt: 'So Skint', width: 400, height: 238 },
-];
 ---
 
 <Layout
@@ -181,6 +164,9 @@ const trusted = [
           ))}
         </div>
       </div>
+      <p class="px-4 md:px-8 py-3 border-b border-line-strong text-right font-mono text-xs uppercase tracking-wider">
+        <a href="/clients/" class="text-fg-muted hover:text-accent underline underline-offset-4 inline-flex items-center min-h-8">See all clients &rarr;</a>
+      </p>
 
       <!-- ===================== SERVICES ===================== -->
       <section class="border-b border-line-strong">
