@@ -6,7 +6,7 @@ export const names = [
   'Casmalia', 'Solara', 'Morry', 'Akonite', 'Covert', 'HiFeelings', 'Dankstreet', 'Denno', 'Slinki', 'UKF',
   'Unique Vibes', 'Motive', 'Teks LV', 'Joe Allen', 'TerryBoy', 'Sohl', 'ElTacoFiesta', 'Gold Digger',
   '3000 Bass', 'DMC', 'Mwangi', 'Karellos', 'Wilmore',
-  'JayC', 'Evan Plunkett', 'Doozy', 'Dan Toher', 'DJ Bal-T', 'A-Niche', 'Act On', 'Will Paine', 'Noel Da Costa', 'Blvckmore',
+  'JayC', 'Evan Plunkett', 'Doozy', 'Dan Toher', 'DJ Bal-T', 'A-Niche', 'Act On', 'Will Paine', 'Noel Da Costa', 'Blvckmore', 'Eloquin',
 ];
 
 // "Trusted by" logo carousel. `alt` is the accessible text shown on the home
