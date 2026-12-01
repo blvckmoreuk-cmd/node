@@ -1,4 +1,4 @@
-// Shared client data: the home page carousels and the /clients/ page both read
+// Shared client data: the home page carousels and the portfolio page Clients section both read
 // from here so they stay in sync.
 
 // Artist / label names carousel (fixed order, duplicated for the loop).
