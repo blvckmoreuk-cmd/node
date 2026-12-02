@@ -75,7 +75,7 @@ export const products: Product[] = [
       { label: 'Licence', value: 'Royalty-free' },
       { label: 'DAW', value: 'Any' },
     ],
-    image: '/wood.jpg', // real wood texture, flat ground in place of generated cover art
+    image: '', // flat ground cover with title (no art yet)
     preview: '', // add embed URL, e.g. 'https://w.soundcloud.com/player/?url=...' or Spotify track embed
   },
   {
