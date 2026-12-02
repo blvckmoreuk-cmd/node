@@ -6,7 +6,7 @@ interface Props {
   class?: string;
   id?: string;
 }
-const { max = 'max-w-5xl', class: cls = '', id } = Astro.props;
+const { max = 'max-w-[88rem]', class: cls = '', id } = Astro.props;
 ---
 <div id={id} class:list={["w-full relative z-10", max, cls]}>
   <slot />
