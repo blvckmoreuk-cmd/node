@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SectionFrame from '../components/SectionFrame.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import PageHero from '../components/PageHero.astro';
+import ClientsGrid from '../components/ClientsGrid.astro';
 
 const supporters = ['BBC Radio 1', 'BBC Radio 1Xtra', 'Shiba San', 'MPH', 'Oppidan'];
 ---
@@ -37,10 +38,25 @@ const supporters = ['BBC Radio 1', 'BBC Radio 1Xtra', 'Shiba San', 'MPH', 'Oppid
                 height="800"
                 loading="lazy"
                 decoding="async"
-                alt="James, Node Production's engineer"
+                alt="James Blackmore, founder and engineer at Node Production"
                 class="block w-full h-auto max-w-sm mx-auto md:max-w-none"
               />
             </picture>
+          </div>
+          <div class="md:col-span-3 bg-ground p-6 md:p-10 flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <h3 class="t-h3">James Blackmore</h3>
+              <span class="font-body text-sm font-medium text-fg-muted">Founder &amp; engineer</span>
+            </div>
+            <p class="font-body text-base text-fg-muted leading-relaxed max-w-3xl">
+              James is based in Leeds and runs Node Production, offering mastering, mixing, track finishing and ghost production. He engineered a
+              Beatport Minimal No.1 for DMC and is resident engineer for AWD (All Ways Dance) and Wheresthemotive, a Sony subsidiary. He worked with
+              65+ clients in 2026, has releases on UKF and Garageshared, and his work is supported by MPH and Oppidan.
+            </p>
+            <ul class="flex flex-col gap-1 font-body text-base">
+              <li><a href="mailto:hello@nodeproduction.co.uk" class="underline underline-offset-4">hello@nodeproduction.co.uk</a></li>
+              <li><a href="https://www.instagram.com/node_production/" target="_blank" rel="noopener" class="underline underline-offset-4">Instagram @node_production</a></li>
+            </ul>
           </div>
           <div class="bg-ground p-6 md:p-8 flex flex-col justify-center gap-2">
             <span class="t-h3">Leeds, UK</span>
@@ -55,6 +71,14 @@ const supporters = ['BBC Radio 1', 'BBC Radio 1Xtra', 'Shiba San', 'MPH', 'Oppid
             <span class="font-body text-sm font-medium text-fg-muted">Working remotely</span>
           </div>
         </div>
+      </section>
+
+      <!-- Clients -->
+      <section id="clients" class="border-b border-line-strong scroll-mt-4">
+        <SectionHeader label="Clients" />
+        <ClientsGrid>
+          <a href="/portfolio/#clients" class="font-body text-sm underline underline-offset-4">See their work →</a>
+        </ClientsGrid>
       </section>
 
       <!-- Supported by -->

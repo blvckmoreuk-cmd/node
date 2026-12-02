@@ -11,7 +11,7 @@ export const names = [
 
 // "Trusted by" logo carousel. `alt` is the accessible text shown on the home
 // page; `name` is the full label/brand name used on the clients page.
-export const trusted = [
+export const trusted: { src: string; alt: string; name: string; width: number; height: number; url?: string }[] = [
   { src: '/logos/3000.jpg', alt: '3000', name: '3000 Bass', width: 272, height: 281 },
   { src: '/logos/awd.jpg', alt: 'AWD', name: 'All Ways Dance', width: 348, height: 189 },
   { src: '/logos/ukf.jpg', alt: 'UKF', name: 'UKF', width: 272, height: 281 },
@@ -31,3 +31,12 @@ for (const n of [...names, ...trusted.map((t) => t.name)]) {
 export const allClients: string[] = [...unique.values()].sort((a, b) =>
   a.localeCompare(b, 'en', { sensitivity: 'base', numeric: true }),
 );
+
+// Optional public links for clients, keyed by display name (exact match with the names above).
+// Only add URLs that have been confirmed; unlisted clients render as plain text.
+export const clientUrls: Record<string, string> = {};
+
+export const allClientItems: { name: string; url?: string }[] = allClients.map((name) => ({
+  name,
+  url: clientUrls[name] ?? trusted.find((t) => t.name === name)?.url,
+}));
