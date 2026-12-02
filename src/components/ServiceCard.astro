@@ -30,7 +30,6 @@ const footNote = service.cardNote || service.revisions;
   data-reqs-label={service.reqsLabel}
   data-shop={service.shopHref}
   aria-haspopup="dialog"
-  data-reveal
 >
   <div class="flex items-start justify-between gap-3">
     <span class="flex items-center gap-2.5">
@@ -184,7 +183,6 @@ const footNote = service.cardNote || service.revisions;
     background: var(--ch);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.2s steps(4);
   }
   .svc:hover .svc-rule,
   .svc:focus-visible .svc-rule { transform: scaleX(1); }

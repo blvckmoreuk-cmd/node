@@ -8,6 +8,6 @@ interface Props {
 }
 const { max = 'max-w-5xl', class: cls = '', id } = Astro.props;
 ---
-<div id={id} data-reveal="children" class:list={["w-full relative z-10", max, cls]}>
+<div id={id} class:list={["w-full relative z-10", max, cls]}>
   <slot />
 </div>

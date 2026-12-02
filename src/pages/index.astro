@@ -8,7 +8,6 @@ import EnquiryUpload from '../components/EnquiryUpload.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import PriceReadout from '../components/PriceReadout.astro';
 import HowItWorks from '../components/HowItWorks.astro';
-import StepGrid from '../components/StepGrid.astro';
 import { services } from '../data/services';
 import { names, trusted } from '../data/clients';
 
@@ -23,23 +22,19 @@ const heroServices = [
 ---
 
 <Layout
-  title="Node Production | Electronic Music Mixing & Mastering, Leeds"
-  description="Mix, master and ghost production for electronic music. Specialist in House, Techno, Trance, Grime, Garage, Dubstep, DnB, Drill and Trap. Leeds studio working worldwide."
+  title="Node Production | Dance music mastering in Leeds"
+  description="Dance music mastering in Leeds. £30 a track, back in 48 hours, two revisions included. Mixing, track finishing and ghost production too."
 >
   <div class="w-full flex flex-col items-center px-3 md:px-4 py-6 md:py-12 font-body relative">
 
     <div id="home-frame" class="w-full max-w-6xl relative z-10">
 
       <!-- ===================== MASTHEAD ===================== -->
-      <header class="border-b border-line-strong px-4 md:px-8 pt-9 pb-10 md:pt-14 md:pb-14 text-center">
+      <header class="hero-in border-b border-line-strong px-4 md:px-8 pt-9 pb-10 md:pt-14 md:pb-14 text-center">
         <h1 class="t-display text-[clamp(2rem,9vw,2.4rem)] md:text-[3.5rem] max-w-[14ch] md:max-w-[26ch] mx-auto md:text-balance">
-          Simple, professional audio engineering for dance&nbsp;music.
+          Dance music mastering in Leeds. £30 a track, back in 48&nbsp;hours.
         </h1>
-        <div class="hero-band mt-7 md:mt-9" aria-hidden="true">
-          <StepGrid fluid rows={['A...C.....C.C...', '..G...G.G..C..G.']} />
-          <div class="hero-playhead-track"><i class="hero-playhead"></i></div>
-        </div>
-        <ul class="svc-line mt-6 md:mt-8" aria-label="Services and prices">
+        <ul class="svc-line mt-7 md:mt-9" aria-label="Services and prices">
           {heroServices.map((s) => (
             <li><span class="n">{s.name}</span><span class="p">{s.price}</span></li>
           ))}
@@ -48,7 +43,7 @@ const heroServices = [
           We ghost produce, mix, finish and master electronic music. Based in Leeds, working worldwide.
         </p>
         <div class="mt-5 md:mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
-          <a href="#upload" class="key key-primary">Start a project</a>
+          <a href="#upload" class="key key-primary">Upload your track</a>
           <a href="/prices/" class="font-body font-medium text-fg-muted hover:text-fg underline underline-offset-4 inline-flex items-center min-h-12">Prices</a>
         </div>
       </header>
@@ -86,7 +81,7 @@ const heroServices = [
             <!-- Track selector: compact, sits on top of the screen -->
             <div class="absolute top-3 left-3 right-3 sm:left-auto z-20 pointer-events-auto">
               <div class="relative w-full sm:w-80">
-                <select id="track-selector" aria-label="Select track" class="w-full bg-ground border border-line-strong text-fg pl-3 pr-8 py-2.5 text-sm font-body font-medium cursor-pointer outline-none appearance-none rounded-none hover:border-fg focus:border-accent">
+                <select id="track-selector" aria-label="Select track" class="w-full bg-ground border border-line-strong text-fg pl-3 pr-8 py-2.5 text-sm font-body font-medium cursor-pointer outline-none appearance-none rounded-none hover:border-fg focus:border-fg">
                   <option value="/audio/Wanna Feel.mp3">Wanna Feel — Mix/Master</option>
                   <option value="/audio/be-as-one.mp3">Be As One — Full Production</option>
                   <option value="/audio/shake it.mp3">Shake It — Mix/Master</option>
@@ -164,7 +159,7 @@ const heroServices = [
         </div>
       </div>
       <p class="px-4 md:px-8 py-3 border-b border-line-strong text-right font-mono text-xs uppercase tracking-wider">
-        <a href="/portfolio/#clients" class="text-fg-muted hover:text-accent underline underline-offset-4 inline-flex items-center min-h-8">See all clients &rarr;</a>
+        <a href="/portfolio/#clients" class="text-fg-muted hover:text-fg underline underline-offset-4 inline-flex items-center min-h-8">See all clients &rarr;</a>
       </p>
 
       <!-- ===================== SERVICES ===================== -->

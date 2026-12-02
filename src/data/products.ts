@@ -75,7 +75,7 @@ export const products: Product[] = [
       { label: 'Licence', value: 'Royalty-free' },
       { label: 'DAW', value: 'Any' },
     ],
-    image: '/products/nodepack001-palette.png',
+    image: '/wood.jpg', // real wood texture, flat ground in place of generated cover art
     preview: '', // add embed URL, e.g. 'https://w.soundcloud.com/player/?url=...' or Spotify track embed
   },
   {
