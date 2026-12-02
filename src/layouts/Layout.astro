@@ -34,22 +34,74 @@ const robotsNoindex = noindex || !isProductionBuild;
 // ProfessionalService structured data: a Leeds studio working worldwide.
 // Only facts already on the site (no address/phone published).
 const siteUrl = 'https://nodeproduction.co.uk';
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Node Production',
-  description,
-  url: siteUrl,
-  logo: new URL('/brand/logo-mark.svg', siteUrl).href,
-  image: new URL('/og-2026.jpg', siteUrl).href,
-  priceRange: '££',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Leeds',
-    addressCountry: 'GB',
+const gbp = (price: string, name: string, description: string, from = false) => ({
+  '@type': 'Offer',
+  priceCurrency: 'GBP',
+  ...(from
+    ? { priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'GBP', minPrice: price } }
+    : { price }),
+  itemOffered: { '@type': 'Service', name, description },
+});
+const orgId = `${siteUrl}/#organization`;
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'ProfessionalService',
+    '@id': orgId,
+    name: 'Node Production',
+    description:
+      'Audio engineering studio in Leeds offering mixing, mastering, track finishing and ghost production for dance music.',
+    url: `${siteUrl}/`,
+    logo: new URL('/brand/logo-mark.svg', siteUrl).href,
+    image: new URL('/og-2026.jpg', siteUrl).href,
+    email: 'hello@nodeproduction.co.uk',
+    founder: { '@id': `${siteUrl}/about/#james-blackmore` },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Leeds',
+      addressRegion: 'West Yorkshire',
+      addressCountry: 'GB',
+    },
+    areaServed: [
+      { '@type': 'Country', name: 'GB' },
+      { '@type': 'Place', name: 'Worldwide' },
+    ],
+    sameAs: ['https://www.instagram.com/node_production/'],
+    knowsAbout: ['Mixing', 'Mastering', 'Track finishing', 'Ghost production', 'House', 'Tech house', 'Minimal', 'UK garage', 'Bass music'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Node Production services',
+      itemListElement: [
+        gbp('30', 'Mastering', 'Dance music mastering, £30 a track, back in 48 hours with two revisions.'),
+        gbp('50', 'Mixing', 'Mixing for dance music, from £50.', true),
+        gbp('120', 'Track finishing', 'Taking an unfinished idea to a finished track, from £120.', true),
+        gbp('250', 'Ghost production', 'Ghost production, from £250.', true),
+      ],
+    },
   },
-  areaServed: 'Worldwide',
-};
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    url: `${siteUrl}/`,
+    name: 'Node Production',
+    publisher: { '@id': orgId },
+    inLanguage: 'en-GB',
+  },
+];
+if (Astro.url.pathname === '/about/') {
+  graph.push({
+    '@type': 'Person',
+    '@id': `${siteUrl}/about/#james-blackmore`,
+    name: 'James Blackmore',
+    alternateName: 'Blvckmore',
+    jobTitle: 'Audio engineer and producer',
+    url: `${siteUrl}/about/`,
+    image: new URL('/images/james-about.jpg', siteUrl).href,
+    worksFor: { '@id': orgId },
+    homeLocation: { '@type': 'Place', name: 'Leeds, West Yorkshire, GB' },
+    sameAs: ['https://www.instagram.com/node_production/'],
+  });
+}
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
 <!doctype html>

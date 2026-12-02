@@ -9,7 +9,7 @@ const { label, inline = false } = Astro.props;
 ---
 <div class:list={["flex md:flex-row md:items-center md:justify-between md:gap-3 px-4 md:px-6 py-3 border-b border-line-strong bg-panel", inline ? "flex-row items-center justify-between gap-3" : "flex-col items-start gap-1.5"]}>
   <div class="flex items-center gap-3 min-w-0">
-    <span class="font-body text-base font-medium text-fg whitespace-normal leading-snug">{label}</span>
+    <h2 class="font-body text-base font-medium text-fg whitespace-normal leading-snug">{label}</h2>
   </div>
   <slot name="meta" />
 </div>

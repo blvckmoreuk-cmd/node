@@ -24,7 +24,10 @@ export default defineConfig({
     ],
   },
 
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({
+      // Private/tokenised routes never belong in the sitemap (they are also noindexed).
+      filter: (page) => !/\/(review|review-admin|api)(\/|$)/.test(new URL(page).pathname),
+    })],
 
   fonts: [
       {
