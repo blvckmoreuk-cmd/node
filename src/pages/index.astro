@@ -52,7 +52,7 @@ import { trusted } from '../data/clients';
         <SectionHeader label="Our work" inline>
           <label slot="meta" class="flex items-center gap-2 cursor-pointer">
             <span class="font-body text-sm text-fg-dim">Particle</span>
-            <input id="particle-color" type="color" value="#f2ede3" class="w-6 h-6 bg-transparent cursor-pointer" />
+            <input id="particle-color" type="color" value="#e8552a" class="w-6 h-6 bg-transparent cursor-pointer" />
           </label>
         </SectionHeader>
 
@@ -323,7 +323,7 @@ import { trusted } from '../data/clients';
 
       const geometry = new THREE.BufferGeometry();
       geometry.setAttribute('position', new THREE.BufferAttribute(shapePositions[0].slice(), 3));
-      const material = new THREE.PointsMaterial({ size: 0.055, color: 0xf2ede3, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending });
+      const material = new THREE.PointsMaterial({ size: 0.055, color: 0xe8552a, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending });
       const points = new THREE.Points(geometry, material);
       points.position.y = 0; // centred in the screen; transport controls overlay the bottom
       scene.add(points);
@@ -332,7 +332,7 @@ import { trusted } from '../data/clients';
       // modulates brightness/hue around whatever base colour is chosen here.
       const colorInput = document.getElementById('particle-color') as HTMLInputElement | null;
       const hslTarget = { h: 0, s: 0, l: 0 };
-      new THREE.Color(colorInput?.value || '#f2ede3').getHSL(hslTarget);
+      new THREE.Color(colorInput?.value || '#e8552a').getHSL(hslTarget);
       let baseHue = hslTarget.h;
       let baseSaturation = hslTarget.s;
 
