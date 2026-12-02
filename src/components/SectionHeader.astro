@@ -2,10 +2,12 @@
 // The label bar that sits on top of every section.
 interface Props {
   label: string;
+  /** Keep label and meta on one row on mobile too (meta sits on the right). */
+  inline?: boolean;
 }
-const { label } = Astro.props;
+const { label, inline = false } = Astro.props;
 ---
-<div class="flex flex-col items-start gap-1.5 md:flex-row md:items-center md:justify-between md:gap-3 px-4 md:px-6 py-3 border-b border-line-strong bg-panel">
+<div class:list={["flex md:flex-row md:items-center md:justify-between md:gap-3 px-4 md:px-6 py-3 border-b border-line-strong bg-panel", inline ? "flex-row items-center justify-between gap-3" : "flex-col items-start gap-1.5"]}>
   <div class="flex items-center gap-3 min-w-0">
     <span class="font-body text-base font-medium text-fg whitespace-normal leading-snug">{label}</span>
   </div>
