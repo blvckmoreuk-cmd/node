@@ -4,7 +4,7 @@ import SectionFrame from '../components/SectionFrame.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import PageHero from '../components/PageHero.astro';
 import ReviewsCarousel from '../components/ReviewsCarousel.astro';
-import { trusted, allClients } from '../data/clients';
+import ClientsGrid from '../components/ClientsGrid.astro';
 
 ---
 
@@ -44,19 +44,7 @@ import { trusted, allClients } from '../data/clients';
       <!-- Clients: label logos + A-Z names -->
       <section id="clients" class="border-b border-line-strong scroll-mt-4">
         <SectionHeader label="Clients" />
-        <div class="p-4 md:p-6 flex flex-col gap-6">
-          <p class="font-body text-sm text-fg-muted max-w-lg leading-relaxed">
-            Artists and labels we've worked with.
-          </p>
-          <ul class="client-logos" aria-label="Trusted by">
-            {trusted.map((logo) => (
-              <li class="client-logo"><img src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} loading="lazy" /></li>
-            ))}
-          </ul>
-          <ul class="clients-list" aria-label="Artists and labels we've worked with">
-            {allClients.map((name) => <li>{name}</li>)}
-          </ul>
-        </div>
+        <ClientsGrid />
       </section>
 
       <!-- Reviews -->
@@ -72,51 +60,3 @@ import { trusted, allClients } from '../data/clients';
     </SectionFrame>
   </div>
 </Layout>
-
-<style>
-  .client-logos {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--color-line-strong);
-    border: 1px solid var(--color-line-strong);
-  }
-  @media (min-width: 640px) { .client-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .client-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .client-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 96px;
-    padding: 1rem 1.5rem;
-    background: var(--color-page);
-  }
-  .client-logo img {
-    height: 44px;
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-    filter: grayscale(1);
-    opacity: 0.8;
-  }
-  .clients-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    columns: 2;
-    column-gap: 1.5rem;
-  }
-  @media (min-width: 768px) { .clients-list { columns: 3; column-gap: 2rem; } }
-  @media (min-width: 1024px) { .clients-list { columns: 4; } }
-  .clients-list li {
-    break-inside: avoid;
-    padding: 0.55rem 0;
-    border-bottom: 1px solid var(--color-line-strong);
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    color: var(--color-fg);
-  }
-</style>

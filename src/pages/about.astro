@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SectionFrame from '../components/SectionFrame.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import PageHero from '../components/PageHero.astro';
+import ClientsGrid from '../components/ClientsGrid.astro';
 
 const supporters = ['BBC Radio 1', 'BBC Radio 1Xtra', 'Shiba San', 'MPH', 'Oppidan'];
 ---
@@ -15,21 +16,52 @@ const supporters = ['BBC Radio 1', 'BBC Radio 1Xtra', 'Shiba San', 'MPH', 'Oppid
     <SectionFrame>
 
       <PageHero>
-        <Fragment slot="title">Every track,<br />treated as ours.</Fragment>
+        <Fragment slot="title">Mastered in Leeds,<br />for the club.</Fragment>
       </PageHero>
 
       <!-- Who we are -->
       <section class="border-b border-line-strong">
         <SectionHeader label="Who we are" />
         <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong">
-          <div class="md:col-span-3 bg-ground p-6 md:p-10">
+          <div class="md:col-span-2 bg-ground p-6 md:p-10 flex items-center">
             <p class="font-body text-base md:text-lg text-fg-muted leading-relaxed max-w-3xl">
-              Node Production are dance music specialists based in Leeds. Bridging the gap between
-              amateur and professional production is not easy or cheap, so we built Node to make a
-              professional sound reachable for artists at any level. We treat every record like one
-              of our own. Our engineers have worked on releases for UKF, Motive, 3000 Bass, Gold
+              We built Node so a good master doesn't need a big studio budget. Our engineers have worked on releases for UKF, Motive, 3000 Bass, Gold
               Digger, All Ways Dance and many more.
             </p>
+          </div>
+          <div class="bg-ground p-6 md:p-8">
+            <picture>
+              <source srcset="/images/james-about.webp" type="image/webp" />
+              <img
+                src="/images/james-about.jpg"
+                width="800"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                alt="James Blackmore, founder and engineer at Node Production"
+                class="block w-full h-auto max-w-sm mx-auto md:max-w-none"
+              />
+            </picture>
+          </div>
+          <div class="md:col-span-3 bg-ground p-6 md:p-10 flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <h3 class="t-h3">James Blackmore</h3>
+              <span class="font-body text-sm font-medium text-fg-muted">Founder &amp; engineer</span>
+            </div>
+            <p class="font-body text-base text-fg-muted leading-relaxed max-w-3xl">
+              James Blackmore is a Leeds-based engineer and producer, also known as Blvckmore, working between minimal house and the UKG
+              underground. A jazz background and a fascination with acoustics and psychoacoustics shape how he hears a mix: what makes a bassline
+              hit on a club system, and why.
+            </p>
+            <p class="font-body text-base text-fg-muted leading-relaxed max-w-3xl">
+              He has engineered a Beatport Minimal No.1 for DMC, works as resident engineer for All Ways Dance and Wheresthemotive (a Sony
+              subsidiary), and has released on UKF, 3000 Bass and Garageshared. In 2026 alone he has worked with more than 65 artists, with
+              support from MPH and Oppidan.
+            </p>
+            <ul class="flex flex-col gap-1 font-body text-base">
+              <li><a href="mailto:hello@nodeproduction.co.uk" class="underline underline-offset-4">hello@nodeproduction.co.uk</a></li>
+              <li><a href="https://www.instagram.com/node_production/" target="_blank" rel="noopener" class="underline underline-offset-4">Instagram @node_production</a></li>
+            </ul>
           </div>
           <div class="bg-ground p-6 md:p-8 flex flex-col justify-center gap-2">
             <span class="t-h3">Leeds, UK</span>
@@ -44,6 +76,14 @@ const supporters = ['BBC Radio 1', 'BBC Radio 1Xtra', 'Shiba San', 'MPH', 'Oppid
             <span class="font-body text-sm font-medium text-fg-muted">Working remotely</span>
           </div>
         </div>
+      </section>
+
+      <!-- Clients -->
+      <section id="clients" class="border-b border-line-strong scroll-mt-4">
+        <SectionHeader label="Clients" />
+        <ClientsGrid>
+          <a href="/portfolio/#clients" class="font-body text-sm underline underline-offset-4">See their work →</a>
+        </ClientsGrid>
       </section>
 
       <!-- Supported by -->
