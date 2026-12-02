@@ -22,11 +22,25 @@ const supporters = ['BBC Radio 1', 'BBC Radio 1Xtra', 'Shiba San', 'MPH', 'Oppid
       <section class="border-b border-line-strong">
         <SectionHeader label="Who we are" />
         <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong">
-          <div class="md:col-span-3 bg-ground p-6 md:p-10">
+          <div class="md:col-span-2 bg-ground p-6 md:p-10 flex items-center">
             <p class="font-body text-base md:text-lg text-fg-muted leading-relaxed max-w-3xl">
               We built Node so a good master doesn't need a big studio budget. Our engineers have worked on releases for UKF, Motive, 3000 Bass, Gold
               Digger, All Ways Dance and many more.
             </p>
+          </div>
+          <div class="bg-ground p-6 md:p-8">
+            <picture>
+              <source srcset="/images/james-about.webp" type="image/webp" />
+              <img
+                src="/images/james-about.jpg"
+                width="800"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                alt="James, Node Production's engineer"
+                class="block w-full h-auto max-w-sm mx-auto md:max-w-none"
+              />
+            </picture>
           </div>
           <div class="bg-ground p-6 md:p-8 flex flex-col justify-center gap-2">
             <span class="t-h3">Leeds, UK</span>
