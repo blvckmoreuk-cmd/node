@@ -1,24 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ServiceModal from '../components/ServiceModal.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import ReviewsCarousel from '../components/ReviewsCarousel.astro';
 import SuccessPopup from '../components/SuccessPopup.astro';
 import EnquiryUpload from '../components/EnquiryUpload.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import PriceReadout from '../components/PriceReadout.astro';
-import HowItWorks from '../components/HowItWorks.astro';
-import { services } from '../data/services';
-import { names, trusted } from '../data/clients';
-
-// Hero price line: four cells, prices match services.ts and the Prices page.
-const heroServices = [
-  { name: 'Ghost production', price: 'from £250' },
-  { name: 'Mixing', price: 'from £50' },
-  { name: 'Track finishing', price: 'from £120' },
-  { name: 'Mastering', price: '£30 (48h)' },
-];
-
+import ReviewsRow from '../components/ReviewsRow.astro';
+import { trusted } from '../data/clients';
 ---
 
 <Layout
@@ -34,17 +21,12 @@ const heroServices = [
         <h1 class="t-display text-[clamp(2rem,9vw,2.4rem)] md:text-[3.5rem] max-w-[14ch] md:max-w-[26ch] mx-auto md:text-balance">
           Dance music mastering in Leeds. £30 a track, back in 48&nbsp;hours.
         </h1>
-        <ul class="svc-line mt-7 md:mt-9" aria-label="Services and prices">
-          {heroServices.map((s) => (
-            <li><span class="n">{s.name}</span><span class="p">{s.price}</span></li>
-          ))}
-        </ul>
         <p class="mt-5 md:mt-6 mx-auto max-w-[34rem] font-body text-base md:text-lg text-fg-dim">
-          We ghost produce, mix, finish and master electronic music. Based in Leeds, working worldwide.
+          Engineers behind a Beatport Minimal No.1. Mastering, mixing, finishing and ghost production.
         </p>
         <div class="mt-5 md:mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-1">
           <a href="#upload" class="key key-primary">Upload your track</a>
-          <a href="/prices/" class="font-body font-medium text-fg-muted hover:text-fg underline underline-offset-4 inline-flex items-center min-h-12">Prices</a>
+          <a href="/prices/" class="font-body font-medium text-fg-muted hover:text-fg underline underline-offset-4 inline-flex items-center min-h-12">See prices</a>
         </div>
       </header>
 
@@ -140,44 +122,10 @@ const heroServices = [
         </div>
       </section>
 
-      <!-- ===================== CREDITS ===================== -->
-      <ul class="credits" aria-label="Key credits">
-        <li><span>Releases on UKF, Disciple &amp; <span class="nowrap">All Ways Dance</span></span></li>
-        <li><span>Combined 3 million+ streams between our engineers</span></li>
-        <li><span>Hybrid analogue / digital signal&nbsp;chain</span></li>
-        <li><span>Beatport Minimal No.1</span></li>
-      </ul>
-
-      <!-- ===================== ARTIST NAMES (carousel) ===================== -->
-      <div class="name-marquee" aria-label="Artists and labels we work with">
-        <div class="marquee-track">
-          {[0, 1].map((copy) => (
-            <ul class="name-list" aria-hidden={copy === 1 ? 'true' : undefined}>
-              {names.map((n) => <li><span class="pip"></span>{n}</li>)}
-            </ul>
-          ))}
-        </div>
-      </div>
-      <p class="px-4 md:px-8 py-3 border-b border-line-strong text-right font-mono text-xs uppercase tracking-wider">
-        <a href="/portfolio/#clients" class="text-fg-muted hover:text-fg underline underline-offset-4 inline-flex items-center min-h-8">See all clients &rarr;</a>
-      </p>
-
-      <!-- ===================== SERVICES ===================== -->
-      <section class="border-b border-line-strong">
-        <SectionHeader label="Services" />
-        <div id="services" class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 p-4 md:p-6">
-          {services.map((service) => (
-            <ServiceCard service={service} />
-          ))}
-        </div>
-      </section>
-
-      <!-- ===================== HOW IT WORKS (once, site-wide) ===================== -->
-      <HowItWorks />
-
       <!-- ===================== UPLOAD ===================== -->
       <section id="upload" class="scroll-mt-4 border-b border-line-strong">
         <SectionHeader label="Upload your track" />
+        <p class="px-4 md:px-6 pt-4 md:pt-6 font-body text-base text-fg-muted">Upload your track, we master it, you get it back within 48 hours.</p>
 
         <form name="enquiry" method="POST" enctype="multipart/form-data" data-netlify="true" data-netlify-honeypot="bot-field" action="/?success=true" class="grid grid-cols-1 md:grid-cols-2 gap-5 p-4 md:p-6">
           <!-- Netlify Forms: hidden name field + honeypot (bots fill it, humans don't) -->
@@ -218,12 +166,11 @@ const heroServices = [
       </section>
 
       <!-- ===================== REVIEWS ===================== -->
-      <ReviewsCarousel />
+      <ReviewsRow />
 
     </div>
   </div>
 
-  <ServiceModal />
   <SuccessPopup />
 </Layout>
 
@@ -237,8 +184,6 @@ const heroServices = [
   gsap.registerPlugin(Draggable);
 
   document.addEventListener('DOMContentLoaded', () => {
-    // Service card click-to-open modal is handled by the shared ServiceModal component.
-
     // preload: false — no mp3 bytes are fetched until the first play() (or track switch).
     let sound = new Howl({ src: ['/audio/Wanna Feel.mp3'], html5: false, preload: false, volume: 0.5 });
     let analyser: AnalyserNode | null = null;

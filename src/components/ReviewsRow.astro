@@ -1,0 +1,24 @@
+---
+import SectionHeader from './SectionHeader.astro';
+import { testimonials } from '../data/testimonials';
+
+// Home page: three short reviews in one row (stacked on mobile). The full set lives on /portfolio.
+const shown = [testimonials[0], testimonials[1], testimonials[3]].filter(Boolean);
+---
+
+<section class="border-b border-line-strong">
+  <SectionHeader label="What clients say" />
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-line-strong">
+    {shown.map((t) => (
+      <figure class="bg-ground p-5 md:p-6 flex flex-col items-start gap-4">
+        <div class="flex gap-1" role="img" aria-label={`${t.rating} out of 5`}>
+          {Array.from({ length: 5 }).map((_, s) => (
+            <span class={`block w-3 h-3 border ${s < t.rating ? 'bg-fg border-fg' : 'border-cell-line'}`}></span>
+          ))}
+        </div>
+        <blockquote class="font-body text-base text-fg leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
+        <figcaption class="font-body text-sm text-fg-dim mt-auto">{t.author}, via {t.source}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
